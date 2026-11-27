@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty Bites | Restaurant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <a href="#home" class="logo">Tasty<span>Bites</span></a>
+    <nav id="nav-links" class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="nav-cta">Book a Table</a>
+    </nav>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">Fresh • Local • Homemade</p>
+      <h1>Good food,<br />made with love</h1>
+      <p class="hero-text">Family recipes, fresh ingredients and a warm table waiting for you in the heart of Cairo.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">See the Menu</a>
+        <a href="#contact" class="btn btn-ghost">Book a Table</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">🍽️</div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about" class="section about">
+    <div class="about-art" aria-hidden="true">👨‍🍳</div>
+    <div class="about-text reveal">
+      <p class="section-tag">Our Story</p>
+      <h2>A small kitchen with a big heart</h2>
+      <p>Tasty Bites started as a family kitchen. Every dish is cooked to order, with recipes passed down through three generations. We believe a good meal brings people together.</p>
+      <div class="stats">
+        <div class="stat"><strong>15+</strong><span>Years cooking</span></div>
+        <div class="stat"><strong>40+</strong><span>Dishes</span></div>
+        <div class="stat"><strong>100%</strong><span>Fresh daily</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Menu ===== -->
+  <section id="menu" class="section">
+    <p class="section-tag center">Our Menu</p>
+    <h2 class="center">Customer favorites</h2>
+    <div class="menu-grid">
+      <article class="dish reveal">
+        <div class="dish-emoji">🍕</div>
+        <h3>Wood-Fired Pizza</h3>
+        <p>Thin crust, fresh mozzarella and basil from our garden.</p>
+        <span class="price">120 EGP</span>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-emoji">🍔</div>
+        <h3>Classic Burger</h3>
+        <p>Grilled beef, cheddar, house sauce, toasted brioche bun.</p>
+        <span class="price">95 EGP</span>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-emoji">🍝</div>
+        <h3>Pasta Alfredo</h3>
+        <p>Creamy parmesan sauce with grilled chicken strips.</p>
+        <span class="price">110 EGP</span>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-emoji">🥗</div>
+        <h3>Greek Salad</h3>
+        <p>Feta, olives, cucumber, tomato and olive oil dressing.</p>
+        <span class="price">70 EGP</span>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-emoji">🍖</div>
+        <h3>Grilled Kofta</h3>
+        <p>Charcoal-grilled kofta with rice and tahini salad.</p>
+        <span class="price">130 EGP</span>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-emoji">🍰</div>
+        <h3>Um Ali</h3>
+        <p>Warm pastry with milk, nuts and a golden top.</p>
+        <span class="price">55 EGP</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Reviews ===== -->
+  <section id="reviews" class="section reviews">
+    <p class="section-tag center">Reviews</p>
+    <h2 class="center">What our guests say</h2>
+    <div class="review-grid">
+      <blockquote class="review reveal">
+        <p>"The kofta reminded me of my grandmother's cooking. We come here every Friday."</p>
+        <footer>— Mona A.</footer>
+      </blockquote>
+      <blockquote class="review reveal">
+        <p>"Cozy place, fast service and the pizza is honestly the best in the area."</p>
+        <footer>— Karim S.</footer>
+      </blockquote>
+      <blockquote class="review reveal">
+        <p>"Booked for a family dinner. The staff treated us like family too."</p>
+        <footer>— Rania H.</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== Booking / Contact ===== -->
+  <section id="contact" class="section contact">
+    <div class="contact-card reveal">
+      <h2>Book a table</h2>
+      <p class="contact-sub">Leave your details and we will call you back to confirm.</p>
+      <form id="booking-form" novalidate>
+        <input type="text" id="name" placeholder="Your name" />
+        <input type="tel" id="phone" placeholder="Phone number" />
+        <input type="number" id="guests" placeholder="Number of guests" min="1" max="20" />
+        <button type="submit" class="btn btn-primary">Request Booking</button>
+        <p id="form-message" class="form-message"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Tasty Bites — a fictional restaurant. Practice project by Hassan El Shazly.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
