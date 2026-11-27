@@ -4,6 +4,8 @@ A practice project for learning HTML and CSS. The restaurant, the address, the m
 
 **Live:** https://hassan-el-shazly.github.io/restaurant-landing/
 
+![Screenshot of the Tasty Bites landing page: full-screen photo hero and the sticky navbar](screenshot.jpg)
+
 ## What is in it
 - Sticky navbar that turns solid on scroll, with an animated mobile menu
 - Full-screen photo hero with an entrance animation
@@ -13,6 +15,7 @@ A practice project for learning HTML and CSS. The restaurant, the address, the m
 - Opening-hours table that highlights today's hours using the real date
 - Booking form with simple validation (nothing is sent anywhere)
 - Responsive down to phone width, respects `prefers-reduced-motion`
+- Visible keyboard focus on the booking inputs, and the invalid field is marked with `aria-invalid` and focused
 
 ## What it teaches
 - Flexbox and CSS grid layouts, including a "masonry-like" gallery
