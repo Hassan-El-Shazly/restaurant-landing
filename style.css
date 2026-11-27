@@ -130,7 +130,9 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
 .book-card form { margin-top: 22px; display: grid; gap: 16px; }
 .book-card label { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; display: grid; gap: 6px; color: #c9b8a8; }
 .book-card input { font: 1rem var(--sans); padding: 12px 14px; border-radius: 8px; border: 1.5px solid #4a3a30; background: #2b1f19; color: #fff; text-transform: none; letter-spacing: 0; }
-.book-card input:focus { outline: none; border-color: var(--clay); }
+.book-card input:focus { border-color: var(--clay); }
+.book-card input:focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+.book-card input[aria-invalid='true'] { border-color: #ff9d85; }
 .form-message { min-height: 1.4em; font-size: 0.92rem; }
 .form-message.err { color: #ff9d85; }
 .form-message.ok { color: #9be3a8; }

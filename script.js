@@ -35,23 +35,28 @@ navLinks.querySelectorAll('a').forEach((link) => {
 const form = document.getElementById('booking-form');
 const message = document.getElementById('form-message');
 
+const nameInput = document.getElementById('name');
+const phoneInput = document.getElementById('phone');
+const guestsInput = document.getElementById('guests');
+
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const guests = Number(document.getElementById('guests').value);
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const guests = Number(guestsInput.value);
 
   message.className = 'form-message';
+  [nameInput, phoneInput, guestsInput].forEach((field) => field.removeAttribute('aria-invalid'));
 
   if (name.length < 2) {
-    return showError('Please enter your name.');
+    return showError('Please enter your name.', nameInput);
   }
   // Egyptian mobile numbers: 11 digits, start with 01
   if (!/^01[0-9]{9}$/.test(phone)) {
-    return showError('Phone should be 11 digits and start with 01.');
+    return showError('Phone should be 11 digits and start with 01.', phoneInput);
   }
   if (!guests || guests < 1 || guests > 20) {
-    return showError('Guests must be between 1 and 20.');
+    return showError('Guests must be between 1 and 20.', guestsInput);
   }
 
   message.textContent = `Thanks ${name}. We would call ${phone} to confirm a table for ${guests}.`;
@@ -60,9 +65,13 @@ form.addEventListener('submit', (e) => {
   document.getElementById('guests').value = 2;
 });
 
-function showError(text) {
+function showError(text, field) {
   message.textContent = text;
   message.classList.add('err');
+  if (field) {
+    field.setAttribute('aria-invalid', 'true');
+    field.focus();
+  }
 }
 
 // ----- 4. Today's opening status -----
