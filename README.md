@@ -1,23 +1,26 @@
-# Tasty Bites - Restaurant Landing Page
+# Tasty Bites - restaurant landing page
 
-A practice project I built to get better at HTML and CSS. The restaurant is fictional.
+A practice project for learning HTML and CSS. The restaurant, the address, the menu and the review are all made up.
 
-## What it does
-- Full landing page: navbar, hero, about, menu grid, reviews, booking form, footer
-- Responsive layout (mobile menu with a hamburger toggle)
-- CSS animations: hero fade-up, floating art, hover lifts, scroll-reveal sections
-- Front-end form validation for the booking form (checks name, Egyptian phone format, guests count)
+**Live:** https://hassan-el-shazly.github.io/restaurant-landing/
+
+## What is in it
+- Sticky navbar that turns solid on scroll, with an animated mobile menu
+- Full-screen photo hero with an entrance animation
+- Story section with a tilted photo
+- Menu typeset like a printed menu (dotted leaders and prices) using flexbox
+- Photo gallery built with CSS grid
+- Opening-hours table that highlights today's hours using the real date
+- Booking form with simple validation (nothing is sent anywhere)
+- Responsive down to phone width, respects `prefers-reduced-motion`
 
 ## What it teaches
-- Page layout with flexbox and CSS grid
-- Responsive design with media queries
-- CSS keyframe animations and transitions
-- CSS custom properties (variables) for the color palette
-- A little JavaScript: class toggling, `IntersectionObserver`, regex validation
+- Flexbox and CSS grid layouts, including a "masonry-like" gallery
+- Custom properties for the colour palette, Google Fonts pairing (Fraunces and DM Sans)
+- Keyframe animations, hover transitions, `position: sticky`
+- JavaScript basics: `classList`, events, regex validation, `Date`, `IntersectionObserver`
 
-## Files
-- `index.html` - page structure
-- `style.css` - all styling and animations
-- `script.js` - menu toggle, form validation, scroll reveal (commented)
+## Credits
+Photos are from [Unsplash](https://unsplash.com) and are free to use under the [Unsplash License](https://unsplash.com/license). Fonts from Google Fonts.
 
 Built by Hassan El Shazly as a learning project.

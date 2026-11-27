@@ -1,62 +1,77 @@
-// ===== Tasty Bites - small JavaScript touches =====
-// 1. Mobile menu toggle
-// 2. Booking form validation (front-end only, nothing is sent anywhere)
-// 3. Reveal sections on scroll (IntersectionObserver)
+// Tasty Bites - the small JavaScript parts
+// 1. Navbar gets a solid background after you scroll
+// 2. Mobile menu toggle
+// 3. Booking form validation (nothing is sent anywhere)
+// 4. "Today" opening status, worked out from the real date
+// 5. Reveal sections when they scroll into view
 
-// ----- 1. Mobile menu -----
+// ----- 1. Navbar on scroll -----
+const navbar = document.getElementById('navbar');
+function updateNavbar() {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}
+window.addEventListener('scroll', updateNavbar);
+updateNavbar();
+
+// ----- 2. Mobile menu -----
 const toggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 
 toggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  toggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+  const open = navLinks.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+  // keep the bar solid while the menu is open
+  navbar.classList.toggle('scrolled', open || window.scrollY > 60);
 });
 
-// Close the menu after clicking a link (mobile)
 navLinks.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
-    toggle.textContent = '☰';
+    toggle.setAttribute('aria-expanded', false);
   });
 });
 
-// ----- 2. Booking form validation -----
+// ----- 3. Booking form validation -----
 const form = document.getElementById('booking-form');
 const message = document.getElementById('form-message');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-
   const name = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
-  const guests = document.getElementById('guests').value;
+  const guests = Number(document.getElementById('guests').value);
 
   message.className = 'form-message';
 
   if (name.length < 2) {
-    message.textContent = 'Please enter your name.';
-    message.classList.add('err');
-    return;
+    return showError('Please enter your name.');
   }
-  // Egyptian numbers are 11 digits and start with 01; keep the check simple
+  // Egyptian mobile numbers: 11 digits, start with 01
   if (!/^01[0-9]{9}$/.test(phone)) {
-    message.textContent = 'Please enter a valid Egyptian phone number (11 digits, starts with 01).';
-    message.classList.add('err');
-    return;
+    return showError('Phone should be 11 digits and start with 01.');
   }
   if (!guests || guests < 1 || guests > 20) {
-    message.textContent = 'Guests must be between 1 and 20.';
-    message.classList.add('err');
-    return;
+    return showError('Guests must be between 1 and 20.');
   }
 
-  message.textContent = `Thank you, ${name}! We will call ${phone} to confirm a table for ${guests}.`;
+  message.textContent = `Thanks ${name}. We would call ${phone} to confirm a table for ${guests}.`;
   message.classList.add('ok');
   form.reset();
+  document.getElementById('guests').value = 2;
 });
 
-// ----- 3. Reveal on scroll -----
-// Elements with .reveal get .visible when they enter the viewport
+function showError(text) {
+  message.textContent = text;
+  message.classList.add('err');
+}
+
+// ----- 4. Today's opening status -----
+// getDay(): 0 = Sunday ... 6 = Saturday. Thu, Fri, Sat close at 1 am.
+const day = new Date().getDay();
+const lateNight = day >= 4 && day <= 6;
+document.getElementById('today-status').textContent = lateNight ? '1 pm \u2013 1 am' : '1 pm \u2013 11 pm';
+
+// ----- 5. Reveal on scroll -----
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -66,7 +81,6 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.15 }
+  { threshold: 0.12 }
 );
-
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));

@@ -3,134 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tasty Bites | Restaurant</title>
+  <title>Tasty Bites | Kitchen &amp; Table, Cairo</title>
+  <meta name="description" content="Tasty Bites is a fictional restaurant landing page, a practice project by Hassan El Shazly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ===== Navbar ===== -->
-  <header class="navbar">
-    <a href="#home" class="logo">Tasty<span>Bites</span></a>
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">Tasty Bites<small>Kitchen &amp; Table</small></a>
     <nav id="nav-links" class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
+      <a href="#story">Story</a>
       <a href="#menu">Menu</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact" class="nav-cta">Book a Table</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+      <a href="#book" class="nav-cta">Book a table</a>
     </nav>
-    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <!-- ===== Hero ===== -->
   <section id="home" class="hero">
     <div class="hero-content">
-      <p class="hero-tag">Fresh • Local • Homemade</p>
-      <h1>Good food,<br />made with love</h1>
-      <p class="hero-text">Family recipes, fresh ingredients and a warm table waiting for you in the heart of Cairo.</p>
+      <p class="eyebrow">Maadi, Cairo &middot; Open since 2009</p>
+      <h1>Slow cooking.<br /><em>Loud</em> laughter.</h1>
+      <p class="hero-text">A neighbourhood kitchen where the grill is lit by noon and nothing leaves the pass before it is ready.</p>
       <div class="hero-buttons">
-        <a href="#menu" class="btn btn-primary">See the Menu</a>
-        <a href="#contact" class="btn btn-ghost">Book a Table</a>
+        <a href="#menu" class="btn btn-solid">Read the menu</a>
+        <a href="#book" class="btn btn-line">Book a table</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">🍽️</div>
+    <p class="hero-note">Dinner service<br /><strong>5 pm &ndash; midnight</strong></p>
   </section>
 
-  <!-- ===== About ===== -->
-  <section id="about" class="section about">
-    <div class="about-art" aria-hidden="true">👨‍🍳</div>
-    <div class="about-text reveal">
-      <p class="section-tag">Our Story</p>
-      <h2>A small kitchen with a big heart</h2>
-      <p>Tasty Bites started as a family kitchen. Every dish is cooked to order, with recipes passed down through three generations. We believe a good meal brings people together.</p>
-      <div class="stats">
-        <div class="stat"><strong>15+</strong><span>Years cooking</span></div>
-        <div class="stat"><strong>40+</strong><span>Dishes</span></div>
-        <div class="stat"><strong>100%</strong><span>Fresh daily</span></div>
+  <section id="story" class="section story">
+    <figure class="story-photo reveal">
+      <img src="img/table.jpg" alt="A dinner table set with plates, glasses and candles" loading="lazy" />
+      <figcaption>Table nine, most Fridays.</figcaption>
+    </figure>
+    <div class="story-text reveal">
+      <p class="eyebrow">Our story</p>
+      <h2>Three generations, one small kitchen</h2>
+      <p>Tasty Bites began as Friday lunches at a family flat. The recipes were written on the back of electricity bills, and a few of them still are.</p>
+      <p>We cook over charcoal, buy vegetables from the same two growers every week, and bake bread twice a day. Come hungry, stay for the tea.</p>
+      <p class="signature">The kitchen team</p>
+    </div>
+  </section>
+
+  <section id="menu" class="section menu">
+    <div class="menu-head reveal">
+      <p class="eyebrow">The menu</p>
+      <h2>Tonight, from the pass</h2>
+    </div>
+
+    <div class="menu-layout">
+      <ul class="menu-list reveal">
+        <li>
+          <div class="dish-line"><h3>Mezze board</h3><span class="leader"></span><span class="price">145</span></div>
+          <p>Grilled flatbread, tahini, baba ghanoush, pickled turnip, olives.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Charcoal ribs</h3><span class="leader"></span><span class="price">285</span></div>
+          <p>Slow-cooked, glazed with date molasses, sliced tomato, fries.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Pan-seared salmon</h3><span class="leader"></span><span class="price">260</span></div>
+          <p>Wilted greens, warm herb salsa, lemon butter.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Lemon herb rice pan</h3><span class="leader"></span><span class="price">190</span></div>
+          <p>Saffron rice, parsley, charred lemon. Add shrimp for 70.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Harvest salad</h3><span class="leader"></span><span class="price">105</span></div>
+          <p>Red onion, olives, walnuts, feta, pomegranate dressing.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Grilled chicken bowl</h3><span class="leader"></span><span class="price">150</span></div>
+          <p>Egg, corn, cucumber, red cabbage, sesame dressing.</p>
+        </li>
+        <li class="sweet">
+          <div class="dish-line"><h3>Um Ali</h3><span class="leader"></span><span class="price">60</span></div>
+          <p>Warm milk pastry, nuts, a browned top. Baked to order.</p>
+        </li>
+        <li class="menu-foot">Prices in EGP. Sample menu for a fictional restaurant.</li>
+      </ul>
+
+      <div class="menu-photos" aria-hidden="false">
+        <img class="reveal" src="img/ribs.jpg" alt="Glazed ribs on a wooden board with tomatoes and fries" loading="lazy" />
+        <img class="reveal" src="img/salmon.jpg" alt="Seared salmon on a plate with greens" loading="lazy" />
       </div>
     </div>
   </section>
 
-  <!-- ===== Menu ===== -->
-  <section id="menu" class="section">
-    <p class="section-tag center">Our Menu</p>
-    <h2 class="center">Customer favorites</h2>
-    <div class="menu-grid">
-      <article class="dish reveal">
-        <div class="dish-emoji">🍕</div>
-        <h3>Wood-Fired Pizza</h3>
-        <p>Thin crust, fresh mozzarella and basil from our garden.</p>
-        <span class="price">120 EGP</span>
-      </article>
-      <article class="dish reveal">
-        <div class="dish-emoji">🍔</div>
-        <h3>Classic Burger</h3>
-        <p>Grilled beef, cheddar, house sauce, toasted brioche bun.</p>
-        <span class="price">95 EGP</span>
-      </article>
-      <article class="dish reveal">
-        <div class="dish-emoji">🍝</div>
-        <h3>Pasta Alfredo</h3>
-        <p>Creamy parmesan sauce with grilled chicken strips.</p>
-        <span class="price">110 EGP</span>
-      </article>
-      <article class="dish reveal">
-        <div class="dish-emoji">🥗</div>
-        <h3>Greek Salad</h3>
-        <p>Feta, olives, cucumber, tomato and olive oil dressing.</p>
-        <span class="price">70 EGP</span>
-      </article>
-      <article class="dish reveal">
-        <div class="dish-emoji">🍖</div>
-        <h3>Grilled Kofta</h3>
-        <p>Charcoal-grilled kofta with rice and tahini salad.</p>
-        <span class="price">130 EGP</span>
-      </article>
-      <article class="dish reveal">
-        <div class="dish-emoji">🍰</div>
-        <h3>Um Ali</h3>
-        <p>Warm pastry with milk, nuts and a golden top.</p>
-        <span class="price">55 EGP</span>
-      </article>
+  <section class="quote-band">
+    <blockquote class="reveal">
+      <p>&ldquo;The ribs were gone in ten minutes and nobody talked until the plate was clean.&rdquo;</p>
+      <footer>Sample review, written for this demo</footer>
+    </blockquote>
+  </section>
+
+  <section id="gallery" class="section gallery">
+    <div class="menu-head reveal">
+      <p class="eyebrow">From the kitchen</p>
+      <h2>A few plates</h2>
+    </div>
+    <div class="gallery-grid">
+      <img class="g1 reveal" src="img/cafe.jpg" alt="Industrial style cafe interior with plants" loading="lazy" />
+      <img class="g2 reveal" src="img/mezze.jpg" alt="Grilled bread and dip on a wooden plate" loading="lazy" />
+      <img class="g3 reveal" src="img/rice.jpg" alt="Rice pan with lemon wedges and herbs" loading="lazy" />
+      <img class="g4 reveal" src="img/brunch.jpg" alt="Hands sharing a table of brunch plates" loading="lazy" />
+      <img class="g5 reveal" src="img/cake.jpg" alt="Slice of raspberry cake on a dark plate" loading="lazy" />
     </div>
   </section>
 
-  <!-- ===== Reviews ===== -->
-  <section id="reviews" class="section reviews">
-    <p class="section-tag center">Reviews</p>
-    <h2 class="center">What our guests say</h2>
-    <div class="review-grid">
-      <blockquote class="review reveal">
-        <p>"The kofta reminded me of my grandmother's cooking. We come here every Friday."</p>
-        <footer>— Mona A.</footer>
-      </blockquote>
-      <blockquote class="review reveal">
-        <p>"Cozy place, fast service and the pizza is honestly the best in the area."</p>
-        <footer>— Karim S.</footer>
-      </blockquote>
-      <blockquote class="review reveal">
-        <p>"Booked for a family dinner. The staff treated us like family too."</p>
-        <footer>— Rania H.</footer>
-      </blockquote>
+  <section id="visit" class="section visit">
+    <div class="visit-card reveal">
+      <h2>Come by</h2>
+      <p>12 Example Street, Maadi, Cairo<br /><span class="muted">(a made-up address, this restaurant is fictional)</span></p>
+      <table class="hours">
+        <caption class="sr-only">Opening hours</caption>
+        <tr><th>Sun &ndash; Wed</th><td>1 pm &ndash; 11 pm</td></tr>
+        <tr><th>Thu &ndash; Sat</th><td>1 pm &ndash; 1 am</td></tr>
+        <tr class="today-row"><th>Today</th><td id="today-status">Checking&hellip;</td></tr>
+      </table>
     </div>
-  </section>
 
-  <!-- ===== Booking / Contact ===== -->
-  <section id="contact" class="section contact">
-    <div class="contact-card reveal">
+    <div id="book" class="book-card reveal">
       <h2>Book a table</h2>
-      <p class="contact-sub">Leave your details and we will call you back to confirm.</p>
+      <p class="muted">Leave your details, we will call to confirm. (This form does not send anything.)</p>
       <form id="booking-form" novalidate>
-        <input type="text" id="name" placeholder="Your name" />
-        <input type="tel" id="phone" placeholder="Phone number" />
-        <input type="number" id="guests" placeholder="Number of guests" min="1" max="20" />
-        <button type="submit" class="btn btn-primary">Request Booking</button>
-        <p id="form-message" class="form-message"></p>
+        <label>Name<input type="text" id="name" autocomplete="name" /></label>
+        <label>Phone<input type="tel" id="phone" placeholder="01xxxxxxxxx" autocomplete="tel" /></label>
+        <label>Guests<input type="number" id="guests" min="1" max="20" value="2" /></label>
+        <button type="submit" class="btn btn-solid">Request booking</button>
+        <p id="form-message" class="form-message" role="status"></p>
       </form>
     </div>
   </section>
 
   <footer class="footer">
-    <p>Tasty Bites — a fictional restaurant. Practice project by Hassan El Shazly.</p>
+    <p>Tasty Bites is a fictional restaurant. A practice project by Hassan El Shazly, built with HTML, CSS and a little JavaScript.</p>
+    <p class="credit">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (free to use under the Unsplash License). Fonts: Fraunces and DM Sans from Google Fonts.</p>
   </footer>
 
   <script src="script.js"></script>
