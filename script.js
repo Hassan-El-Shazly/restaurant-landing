@@ -64,7 +64,7 @@ form.addEventListener('submit', (event) => {
   if (name.length < 2) return showError('Please enter your name.', nameInput);
   // Egyptian mobile numbers: 11 digits, starting with 01
   if (!/^01[0-9]{9}$/.test(phone)) return showError('Phone should be 11 digits and start with 01.', phoneInput);
-  if (!guests || guests < 1 || guests > 20) return showError('Guests must be between 1 and 20.', guestsInput);
+  if (!Number.isInteger(guests) || guests < 1 || guests > 20) return showError('Guests must be between 1 and 20.', guestsInput);
 
   message.textContent = `Thanks ${name}. We would call ${phone} to confirm a table for ${guests}.`;
   message.classList.add('ok');
