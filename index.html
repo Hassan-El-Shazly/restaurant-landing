@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js');</script>
   <title>Tasty Bites | Kitchen &amp; Table, Cairo</title>
   <meta name="description" content="Tasty Bites is a fictional restaurant landing page, a practice project by Hassan El Shazly." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,21 +12,17 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="navbar" id="navbar">
     <a href="#home" class="logo">Tasty Bites<small>Kitchen &amp; Table</small></a>
-    <nav id="nav-links" class="nav-links" aria-label="Main">
+    <nav id="nav-links" class="nav-links">
       <a href="#story">Story</a>
       <a href="#menu">Menu</a>
       <a href="#gallery">Gallery</a>
       <a href="#visit">Visit</a>
       <a href="#book" class="nav-cta">Book a table</a>
     </nav>
-    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
-
-  <main id="main">
 
   <section id="home" class="hero">
     <div class="hero-content">
@@ -129,9 +124,9 @@
       <p>12 Example Street, Maadi, Cairo<br /><span class="muted">(a made-up address, this restaurant is fictional)</span></p>
       <table class="hours">
         <caption class="sr-only">Opening hours</caption>
-        <tr><th scope="row">Sun &ndash; Wed</th><td>1 pm &ndash; 11 pm</td></tr>
-        <tr><th scope="row">Thu &ndash; Sat</th><td>1 pm &ndash; 1 am</td></tr>
-        <tr class="today-row"><th scope="row">Today</th><td id="today-status">Checking&hellip;</td></tr>
+        <tr><th>Sun &ndash; Wed</th><td>1 pm &ndash; 11 pm</td></tr>
+        <tr><th>Thu &ndash; Sat</th><td>1 pm &ndash; 1 am</td></tr>
+        <tr class="today-row"><th>Today</th><td id="today-status">Checking&hellip;</td></tr>
       </table>
     </div>
 
@@ -147,8 +142,6 @@
       </form>
     </div>
   </section>
-
-  </main>
 
   <footer class="footer">
     <p>Tasty Bites is a fictional restaurant. A practice project by Hassan El Shazly, built with HTML, CSS and a little JavaScript.</p>
