@@ -11,27 +11,35 @@ const menuButton = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 
 function updateNavbar() {
-  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  // keep the bar solid while the mobile menu is open, even at the top of the page
+  navbar.classList.toggle('scrolled', navLinks.classList.contains('open') || window.scrollY > 60);
 }
 
 window.addEventListener('scroll', updateNavbar);
 updateNavbar();
 
 // ----- 2. Mobile menu -----
-function closeMenu() {
-  navLinks.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', false);
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  updateNavbar();
 }
 
 menuButton.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', open);
-  // keep the bar solid while the menu is open
-  navbar.classList.toggle('scrolled', open || window.scrollY > 60);
+  setMenu(!navLinks.classList.contains('open'));
 });
 
 navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', closeMenu);
+  link.addEventListener('click', () => setMenu(false));
+});
+
+// Escape closes the menu and puts the focus back on the button
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
 });
 
 // ----- 3. Booking form check -----
